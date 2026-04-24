@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1A1A18">
+  <meta name="description" content="Mobile prototype — Kilo Pricing page">
+  <meta name="robots" content="noindex">
+  <title>Mobile prototype — Kilo Pricing</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root{
+      --bg:#1A1A18; --bg-2:#242422; --text:#fafafa; --muted:#A1A1A1;
+      --brand:#F8F676; --border:#32322e;
+      --font:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--font); color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% -10%, rgba(248,246,118,.08), transparent 60%),
+        radial-gradient(900px 700px at 110% 110%, rgba(248,246,118,.05), transparent 60%),
+        #1A1A18;
+      display:grid; grid-template-rows:auto 1fr auto; min-height:100%;
+    }
+
+    /* Header */
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:22px 28px;
+      border-bottom:1px solid var(--border);
+      background:rgba(26,26,24,.6);
+      backdrop-filter:blur(10px);
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; font-size:18px; color:#E9E9E8}
+    .brand svg{width:28px; height:28px}
+    .brand small{color:var(--muted); font-weight:500; margin-left:4px; font-size:12px; letter-spacing:.02em}
+    .badge{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 12px; border-radius:999px;
+      background:var(--bg-2); border:1px solid var(--border);
+      font-size:12px; color:var(--muted); font-weight:600;
+    }
+    .badge .dot{width:6px; height:6px; background:var(--brand); border-radius:50%; box-shadow:0 0 10px var(--brand)}
+
+    /* Main stage */
+    main{
+      display:grid; grid-template-columns:1fr; gap:40px;
+      align-items:center; justify-items:center;
+      padding:48px 24px;
+    }
+    @media(min-width:1024px){
+      main{grid-template-columns:minmax(320px, 420px) auto; padding:64px 48px; gap:80px}
+      .intro{justify-self:end; text-align:left}
+    }
+
+    .intro{max-width:420px; text-align:center}
+    .intro .eyebrow{color:var(--brand); font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; margin-bottom:14px}
+    .intro h1{
+      font-size:clamp(1.8rem, 3.5vw, 2.6rem); line-height:1.15; letter-spacing:-.02em;
+      margin:0 0 16px; font-weight:700;
+    }
+    .intro h1 em{font-style:normal; color:var(--brand)}
+    .intro p{color:var(--muted); font-size:15px; line-height:1.6; margin:0 0 24px}
+    .intro ul{list-style:none; padding:0; margin:0 0 28px; display:grid; gap:10px; font-size:14px}
+    .intro ul li{display:flex; gap:10px; align-items:flex-start; color:var(--text)}
+    .intro ul li::before{content:"→"; color:var(--brand); font-weight:700; flex-shrink:0}
+    .intro .hint{font-size:12px; color:var(--muted); margin-top:20px}
+
+    /* iPhone mockup */
+    .device{
+      --w:390px;
+      --h:844px;
+      width:var(--w); height:var(--h);
+      position:relative;
+      border-radius:58px;
+      background:#1A1A18;
+      padding:14px;
+      box-shadow:
+        0 0 0 2px #2a2a2a,
+        0 0 0 12px #1A1A18,
+        0 0 0 14px #222,
+        0 40px 80px -20px rgba(0,0,0,.8),
+        0 20px 50px -10px rgba(248,246,118,.08);
+      flex-shrink:0;
+    }
+    /* Side buttons */
+    .device::before,
+    .device::after{
+      content:""; position:absolute; background:#1a1a1a;
+      box-shadow:inset 0 0 0 1px #000;
+    }
+    .device::before{
+      left:-16px; top:180px; width:4px; height:100px; border-radius:2px 0 0 2px;
+    }
+    .device::after{
+      right:-16px; top:160px; width:4px; height:56px; border-radius:0 2px 2px 0;
+    }
+    .device .volume{
+      position:absolute; left:-16px; width:4px; background:#1a1a1a; border-radius:2px 0 0 2px;
+      box-shadow:inset 0 0 0 1px #000;
+    }
+    .device .volume.v1{top:110px; height:32px}
+    .device .volume.v2{top:145px; height:56px}
+
+    .screen{
+      width:100%; height:100%; border-radius:44px; overflow:hidden;
+      position:relative; background:#1A1A18;
+      isolation:isolate;
+    }
+    /* Dynamic island */
+    .island{
+      position:absolute; top:11px; left:50%; transform:translateX(-50%);
+      width:120px; height:34px; background:#000; border-radius:20px; z-index:2;
+      pointer-events:none;
+    }
+    /* Status bar */
+    .statusbar{
+      position:absolute; top:0; left:0; right:0; height:54px; z-index:1;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:16px 32px 0; font-size:15px; font-weight:600; color:#fff;
+      pointer-events:none;
+      background:#1A1A18;
+    }
+    .statusbar .icons{display:flex; gap:6px; align-items:center}
+    .statusbar svg{width:16px; height:11px}
+
+    iframe{
+      width:100%; height:calc(100% - 54px); margin-top:54px; border:0;
+      border-radius:0 0 44px 44px;
+      background:#1A1A18;
+      display:block;
+    }
+
+    /* Footer */
+    footer{
+      padding:20px 28px; border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+      color:var(--muted); font-size:12px; flex-wrap:wrap; gap:12px;
+    }
+    footer a{color:var(--brand); text-decoration:none}
+
+    /* Small viewport fallback: show the mobile page directly */
+    @media(max-width:640px){
+      body{display:block; background:#1A1A18}
+      header,footer,.intro{display:none}
+      main{padding:0; gap:0}
+      .device{
+        --w:100vw; --h:100vh;
+        width:100vw; height:100vh;
+        border-radius:0; padding:0; box-shadow:none;
+      }
+      .device::before,.device::after,.device .volume,.island,.statusbar{display:none}
+      .screen{border-radius:0}
+      iframe{border-radius:0; margin-top:0; height:100%}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#" aria-label="Kilo prototype">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M0,0v100h100V0H0ZM92.5925926,92.5925926H7.4074074V7.4074074h85.1851852v85.1851852ZM61.1111044,71.9096084h9.2592593v7.4074074h-11.6402116l-5.026455-5.026455v-11.6402116h7.4074074v9.2592593ZM77.7777711,71.9096084h-7.4074074v-9.2592593h-9.2592593v-7.4074074h11.6402116l5.026455,5.026455v11.6402116ZM46.2962963,61.1114207h-7.4074074v-7.4074074h7.4074074v7.4074074ZM22.2222222,53.7040133h7.4074074v16.6666667h16.6666667v7.4074074h-19.047619l-5.026455-5.026455v-19.047619ZM77.7777711,38.8888889v7.4074074h-24.0740741v-7.4074074h8.2781918v-9.2592593h-8.2781918v-7.4074074h10.6591442l5.026455,5.026455v11.6402116h8.3884749ZM29.6296296,30.5555556h9.2592593l7.4074074,7.4074074v8.3333333h-7.4074074v-8.3333333h-9.2592593v8.3333333h-7.4074074v-24.0740741h7.4074074v8.3333333ZM46.2962963,30.5555556h-7.4074074v-8.3333333h7.4074074v8.3333333Z"/></svg>
+    Kilo <small>/ mobile prototype</small>
+  </a>
+  <span class="badge"><span class="dot"></span> Pricing page</span>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">Clickable prototype</p>
+    <h1><em>Mobile-first</em> version of the Kilo Pricing page.</h1>
+    <p>Rebuilt for small screens: wording faithful to the original, native interactions, one visible CTA at a time.</p>
+    <ul>
+      <li>Sticky header, full-screen burger menu</li>
+      <li>KiloClaw tabs, Kilo Pass toggle, interactive calculator</li>
+      <li>Footer accordions, sticky bottom CTA</li>
+      <li>Horizontal scroll-snap on Kilo Pass plans</li>
+    </ul>
+    <p class="hint">Interactive mockup — click inside the screen on the right.</p>
+  </section>
+
+  <div class="device" aria-label="iPhone mockup">
+    <span class="volume v1"></span>
+    <span class="volume v2"></span>
+    <div class="screen">
+      <div class="island" aria-hidden="true"></div>
+      <div class="statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <span class="icons">
+          <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="2" width="3" height="10" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5" opacity=".4"/></svg>
+          <svg viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2C5.5 2 2.9 3 1 4.8l1.4 1.4C4 4.7 6.1 3.9 8.5 3.9s4.5.8 6.1 2.3L16 4.8C14.1 3 11.5 2 8.5 2zm0 3.9c-1.9 0-3.6.7-5 2l1.4 1.4c1-1 2.3-1.5 3.6-1.5s2.6.5 3.6 1.5l1.4-1.4c-1.4-1.3-3.1-2-5-2zm0 4c-.8 0-1.5.3-2 .8l2 2 2-2c-.5-.5-1.2-.8-2-.8z"/></svg>
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1.5" width="19" height="9" rx="2"/><rect x="2.5" y="3" width="15" height="6" rx=".5" fill="currentColor"/><path d="M21.5 4.5v3" stroke-linecap="round" stroke-width="1.5"/></svg>
+        </span>
+      </div>
+      <iframe src="mobile.html" title="Kilo Pricing mobile prototype" loading="eager"></iframe>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Unofficial prototype — Kilo Pricing mobile · JetBrains Mono · #F8F676</span>
+  <a href="mobile.html" target="_blank" rel="noopener">Open in full screen →</a>
+</footer>
+
+</body>
+</html>

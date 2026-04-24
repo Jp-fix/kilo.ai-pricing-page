@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Simple, transparent pricing. Pick the products you need. Pay only for what you use.">
+  <title>Pricing — Kilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Kilo home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="40" height="40" xmlns="http://www.w3.org/2000/svg" style="display:block"><path fill="currentColor" d="M0,0v100h100V0H0ZM92.5925926,92.5925926H7.4074074V7.4074074h85.1851852v85.1851852ZM61.1111044,71.9096084h9.2592593v7.4074074h-11.6402116l-5.026455-5.026455v-11.6402116h7.4074074v9.2592593ZM77.7777711,71.9096084h-7.4074074v-9.2592593h-9.2592593v-7.4074074h11.6402116l5.026455,5.026455v11.6402116ZM46.2962963,61.1114207h-7.4074074v-7.4074074h7.4074074v7.4074074ZM22.2222222,53.7040133h7.4074074v16.6666667h16.6666667v7.4074074h-19.047619l-5.026455-5.026455v-19.047619ZM77.7777711,38.8888889v7.4074074h-24.0740741v-7.4074074h8.2781918v-9.2592593h-8.2781918v-7.4074074h10.6591442l5.026455,5.026455v11.6402116h8.3884749ZM29.6296296,30.5555556h9.2592593l7.4074074,7.4074074v8.3333333h-7.4074074v-8.3333333h-9.2592593v8.3333333h-7.4074074v-24.0740741h7.4074074v8.3333333ZM46.2962963,30.5555556h-7.4074074v-8.3333333h7.4074074v8.3333333Z"/></svg>
+      </span>
+      <span class="brand-word">Kilo</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+        <li><button class="nav-link" aria-haspopup="menu" aria-expanded="false">Product
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button></li>
+        <li><a class="nav-link is-active" href="#main" aria-current="page">Pricing</a></li>
+        <li><a class="nav-link" href="#">Support</a></li>
+        <li><a class="nav-link" href="#">Docs
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ext"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a></li>
+        <li><a class="nav-link" href="https://blog.kilo.ai/" target="_blank" rel="noopener">Blog
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ext"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a></li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <a class="gh-badge" href="https://github.com/Kilo-Org/kilocode" target="_blank" rel="noopener" aria-label="Star Kilo-Org/kilocode on GitHub">
+        <img src="assets/icons/github.svg" alt="" width="16" height="16">
+        <span>18.5k</span>
+      </a>
+      <div class="auth-group">
+        <a class="btn btn-outline btn-sm" href="#">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="#">Sign up</a>
+      </div>
+      <button class="burger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside id="mobile-drawer" class="drawer" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#">Product</a>
+    <a href="#main">Pricing</a>
+    <a href="#">Support</a>
+    <a href="#">Docs</a>
+    <a href="#">Blog</a>
+    <a href="https://github.com/Kilo-Org/kilocode">GitHub</a>
+  </nav>
+  <div class="drawer-auth">
+    <a class="btn btn-ghost" href="#">Sign in</a>
+    <a class="btn btn-primary" href="#">Sign up</a>
+  </div>
+</aside>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Simple, transparent pricing</h1>
+      <p class="lede">Pick the products you need. Pay only for what you use.</p>
+      <ul class="quick-links" role="list">
+        <li><a href="#kiloclaw"><strong>KiloClaw</strong><span>Managed OpenClaw</span><em>From $8/mo</em></a></li>
+        <li><a href="#kilo-code"><strong>Kilo Code</strong><span>Agentic Engineering</span><em>Free &amp; open source</em></a></li>
+        <li><a href="#kilo-pass"><strong>Kilo Pass</strong><span>AI inference</span><em>From $19/mo</em></a></li>
+        <li><a href="#teams"><strong>Teams</strong><span>Ship together</span><em>From $15/mo</em></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof">
+    <div class="container">
+      <p class="eyebrow">Trusted by developers at the world's most innovative companies</p>
+      <div class="logo-track" aria-hidden="true">
+        <div class="logo-row">
+          <img src="assets/brands/meta.svg" alt="Meta" loading="lazy">
+          <img src="assets/brands/amazon.svg" alt="Amazon" loading="lazy">
+          <img src="assets/brands/airbnb.svg" alt="Airbnb" loading="lazy">
+          <img src="assets/brands/paypal.svg" alt="PayPal" loading="lazy">
+          <img src="assets/brands/square.svg" alt="Square" loading="lazy">
+          <img src="assets/brands/red-hat.svg" alt="Red Hat" loading="lazy">
+          <img src="assets/brands/grafana-labs.svg" alt="Grafana Labs" loading="lazy">
+        </div>
+        <div class="logo-row" aria-hidden="true">
+          <img src="assets/brands/meta.svg" alt="" loading="lazy">
+          <img src="assets/brands/amazon.svg" alt="" loading="lazy">
+          <img src="assets/brands/airbnb.svg" alt="" loading="lazy">
+          <img src="assets/brands/paypal.svg" alt="" loading="lazy">
+          <img src="assets/brands/square.svg" alt="" loading="lazy">
+          <img src="assets/brands/red-hat.svg" alt="" loading="lazy">
+          <img src="assets/brands/grafana-labs.svg" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KILOCLAW -->
+  <section id="kiloclaw" class="product product-kiloclaw">
+    <div class="container">
+      <header class="product-head">
+        <img src="assets/icons/kiloclawbster.svg" alt="" class="product-icon">
+        <div>
+          <h2>KiloClaw</h2>
+          <p>Managed OpenClaw — your agentic coding environment, hosted by Kilo.</p>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="KiloClaw plans">
+        <button role="tab" aria-selected="true" aria-controls="kc-standard" id="tab-standard">Standard</button>
+        <button role="tab" aria-selected="false" aria-controls="kc-commit" id="tab-commit">Commit <span class="badge">−11%</span></button>
+      </div>
+
+      <article id="kc-standard" role="tabpanel" aria-labelledby="tab-standard" class="plan">
+        <div class="plan-price"><span class="currency">$</span><span class="amount">9</span><span class="period">/month</span></div>
+        <p class="plan-sub"><strong>$4</strong> first month, then $9/month</p>
+        <ul class="plan-features">
+          <li>1-week free trial, no credit card required</li>
+          <li>Cancel anytime — no contract needed</li>
+          <li>AI inference billed separately</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Start Free Trial</a>
+      </article>
+
+      <article id="kc-commit" role="tabpanel" aria-labelledby="tab-commit" class="plan" hidden>
+        <div class="plan-ribbon">Save 11% vs Standard</div>
+        <div class="plan-price"><span class="currency">$</span><span class="amount">8</span><span class="period">/month</span></div>
+        <p class="plan-sub"><strong>$48</strong> paid upfront for 6 months</p>
+        <ul class="plan-features">
+          <li>1-week free trial, no credit card required</li>
+          <li>$48 paid upfront for 6 months</li>
+          <li>Best value for long-term use</li>
+          <li>AI inference billed separately</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Start Free 1-Week Trial <span class="btn-sub">then $48/6 months</span></a>
+      </article>
+
+      <p class="fine-print">AI inference is billed separately — pay as you go or bundle with a Kilo Pass.</p>
+      <a class="link-arrow" href="#">Read our KiloClaw Security White Paper →</a>
+    </div>
+  </section>
+
+  <!-- KILO CODE -->
+  <section id="kilo-code" class="product product-code">
+    <div class="container">
+      <header class="product-head">
+        <div class="product-logo-lg" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M0,0v100h100V0H0ZM92.5925926,92.5925926H7.4074074V7.4074074h85.1851852v85.1851852ZM61.1111044,71.9096084h9.2592593v7.4074074h-11.6402116l-5.026455-5.026455v-11.6402116h7.4074074v9.2592593ZM77.7777711,71.9096084h-7.4074074v-9.2592593h-9.2592593v-7.4074074h11.6402116l5.026455,5.026455v11.6402116ZM46.2962963,61.1114207h-7.4074074v-7.4074074h7.4074074v7.4074074ZM22.2222222,53.7040133h7.4074074v16.6666667h16.6666667v7.4074074h-19.047619l-5.026455-5.026455v-19.047619ZM77.7777711,38.8888889v7.4074074h-24.0740741v-7.4074074h8.2781918v-9.2592593h-8.2781918v-7.4074074h10.6591442l5.026455,5.026455v11.6402116h8.3884749ZM29.6296296,30.5555556h9.2592593l7.4074074,7.4074074v8.3333333h-7.4074074v-8.3333333h-9.2592593v8.3333333h-7.4074074v-24.0740741h7.4074074v8.3333333ZM46.2962963,30.5555556h-7.4074074v-8.3333333h7.4074074v8.3333333Z"/></svg>
+        </div>
+        <div>
+          <h2>Kilo Code</h2>
+          <p>Agentic AI coding assistant for VS Code, JetBrains &amp; CLI</p>
+        </div>
+      </header>
+      <article class="plan plan-free">
+        <div class="plan-price plan-price-free">Free &amp; open source</div>
+        <p class="plan-sub">AI usage billed separately</p>
+        <ul class="plan-features">
+          <li>Open source VS Code, JetBrains &amp; CLI extensions</li>
+          <li>Agentic coding assistant</li>
+          <li>Code completion &amp; generation</li>
+          <li>Works with any AI model</li>
+          <li>AI usage billed separately</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Get Started — It's Free</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- KILO PASS -->
+  <section id="kilo-pass" class="product product-pass">
+    <div class="container">
+      <header class="product-head">
+        <div>
+          <h2>Kilo Pass</h2>
+          <p>A monthly AI token subscription with up to 50% bonus credits included.</p>
+        </div>
+      </header>
+
+      <div class="promo-banner">
+        <strong>Double Welcome Bonus Extended! Ends Apr 24th</strong>
+        <span>Get 50% free credits for your first 2 months instead of 1.</span>
+      </div>
+
+      <div class="billing-toggle" role="tablist" aria-label="Billing period">
+        <button role="tab" aria-selected="true" data-period="monthly">Monthly</button>
+        <button role="tab" aria-selected="false" data-period="annual">Annual <span class="badge">+50% bonus</span></button>
+      </div>
+
+      <div class="pass-grid" data-period="monthly">
+        <article class="plan plan-sm">
+          <h3>Starter</h3>
+          <div class="plan-price"><span class="currency">$</span><span class="amount" data-m="19" data-a="15">19</span><span class="period">/mo</span></div>
+          <p class="plan-sub">Up to $26.60/mo in credits</p>
+          <a class="btn btn-outline btn-block" href="#">Get Kilo Pass</a>
+        </article>
+        <article class="plan plan-sm popular">
+          <div class="plan-ribbon">Most popular</div>
+          <h3>Pro</h3>
+          <div class="plan-price"><span class="currency">$</span><span class="amount" data-m="49" data-a="39">49</span><span class="period">/mo</span></div>
+          <p class="plan-sub">Up to $68.60/mo in credits</p>
+          <a class="btn btn-primary btn-block" href="#">Get Kilo Pass</a>
+        </article>
+        <article class="plan plan-sm">
+          <h3>Expert</h3>
+          <div class="plan-price"><span class="currency">$</span><span class="amount" data-m="199" data-a="159">199</span><span class="period">/mo</span></div>
+          <p class="plan-sub">Up to $278.60/mo in credits</p>
+          <a class="btn btn-outline btn-block" href="#">Get Kilo Pass</a>
+        </article>
+      </div>
+
+      <details class="calculator">
+        <summary>See your savings over 12 months</summary>
+        <div class="calc-body">
+          <label>Plan
+            <select id="calc-plan">
+              <option value="19">Starter — $19/mo</option>
+              <option value="49" selected>Pro — $49/mo</option>
+              <option value="199">Expert — $199/mo</option>
+            </select>
+          </label>
+          <label>Months
+            <input type="range" id="calc-months" min="1" max="12" value="12">
+            <output id="calc-months-out">12</output>
+          </label>
+          <dl class="calc-results">
+            <div><dt>Subscription cost</dt><dd id="calc-cost">$588</dd></div>
+            <div><dt>Bonus earned</dt><dd id="calc-bonus">+$208.25</dd></div>
+            <div class="total"><dt>Total value</dt><dd id="calc-total">$796.25</dd></div>
+          </dl>
+          <p class="calc-note" id="calc-note">That's 35% extra value over 12 months!</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TEAMS -->
+  <section id="teams" class="product product-teams">
+    <div class="container">
+      <header class="product-head">
+        <div>
+          <h2>Teams &amp; Enterprise</h2>
+          <p>Ship together with shared analytics, SSO, and enterprise controls.</p>
+        </div>
+      </header>
+
+      <div class="teams-grid">
+        <article class="plan">
+          <h3>Teams</h3>
+          <div class="plan-price"><span class="currency">$</span><span class="amount">15</span><span class="period">/user/month</span></div>
+          <p class="plan-sub">All from individual +</p>
+          <ul class="plan-features">
+            <li>Usage analytics &amp; reporting</li>
+            <li>AI adoption score</li>
+            <li>Shared agent modes</li>
+            <li>Centralized billing</li>
+            <li>Shared BYOK</li>
+            <li>Team management</li>
+            <li>Data privacy controls</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#">Start free trial</a>
+        </article>
+
+        <article class="plan">
+          <h3>Enterprise</h3>
+          <div class="plan-price plan-price-free">Contact Sales</div>
+          <p class="plan-sub">All from Teams +</p>
+          <ul class="plan-features">
+            <li>Limit models and/or providers</li>
+            <li>Shared Private Gateway BYOK</li>
+            <li>Audit logs</li>
+            <li>SSO, OIDC, &amp; SCIM support</li>
+            <li>SLA commitments</li>
+            <li>Dedicated support channels</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#">Contact Sales</a>
+        </article>
+      </div>
+
+      <a class="link-arrow center" href="#">View detailed comparison of all plans →</a>
+    </div>
+  </section>
+
+  <!-- FLEXIBILITY -->
+  <section class="flex">
+    <div class="container">
+      <h2>Choose any model, switch anytime</h2>
+      <p class="lede">You're never locked in — pick and switch between AI models and providers freely.</p>
+      <div class="flex-grid">
+        <div>
+          <h3>Pay as you go</h3>
+          <p>No subscription needed, add credits to your Kilo balance anytime. Paid credits never expire.</p>
+        </div>
+        <div>
+          <h3>Bring your own keys (BYOK)</h3>
+          <p>Use your own API keys for any provider or subscription.</p>
+        </div>
+        <div>
+          <h3>Any AI inference</h3>
+          <p>OpenRouter, Vercel, AWS Bedrock, Azure, free, stealth, local models, etc.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta" aria-hidden="false">
+  <a class="btn btn-primary btn-block" href="#kilo-code">Get started — it's free</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Kilo home">
+        <svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="display:block"><path fill="currentColor" d="M0,0v100h100V0H0ZM92.5925926,92.5925926H7.4074074V7.4074074h85.1851852v85.1851852ZM61.1111044,71.9096084h9.2592593v7.4074074h-11.6402116l-5.026455-5.026455v-11.6402116h7.4074074v9.2592593ZM77.7777711,71.9096084h-7.4074074v-9.2592593h-9.2592593v-7.4074074h11.6402116l5.026455,5.026455v11.6402116ZM46.2962963,61.1114207h-7.4074074v-7.4074074h7.4074074v7.4074074ZM22.2222222,53.7040133h7.4074074v16.6666667h16.6666667v7.4074074h-19.047619l-5.026455-5.026455v-19.047619ZM77.7777711,38.8888889v7.4074074h-24.0740741v-7.4074074h8.2781918v-9.2592593h-8.2781918v-7.4074074h10.6591442l5.026455,5.026455v11.6402116h8.3884749ZM29.6296296,30.5555556h9.2592593l7.4074074,7.4074074v8.3333333h-7.4074074v-8.3333333h-9.2592593v8.3333333h-7.4074074v-24.0740741h7.4074074v8.3333333ZM46.2962963,30.5555556h-7.4074074v-8.3333333h7.4074074v8.3333333Z"/></svg>
+        <span>Kilo</span>
+      </a>
+    </div>
+
+    <details class="footer-col" open>
+      <summary>Community</summary>
+      <ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">Reddit — r/kilocode</a></li><li><a href="#">X — @kilocode</a></li><li><a href="#">Product Hunt</a></li></ul>
+    </details>
+    <details class="footer-col">
+      <summary>Product</summary>
+      <ul><li><a href="#">IDE</a></li><li><a href="#">CLI</a></li><li><a href="#">Slack</a></li><li><a href="#">Cloud</a></li><li><a href="#">Security Agent</a></li><li><a href="#">Customers</a></li><li><a href="#">Teams</a></li><li><a href="#">Enterprise</a></li><li><a href="#">Early Access</a></li><li><a href="#">Pricing</a></li></ul>
+    </details>
+    <details class="footer-col">
+      <summary>Learn</summary>
+      <ul><li><a href="#">Documentation</a></li><li><a href="#">Articles</a></li><li><a href="#">Kilo College</a></li><li><a href="#">Blog</a></li><li><a href="#">YouTube</a></li><li><a href="#">Changelog</a></li><li><a href="#">OpenClaw Workflows</a></li><li><a href="#">OpenClaw Integrations</a></li><li><a href="#">KiloClaw Alternatives</a></li></ul>
+    </details>
+    <details class="footer-col">
+      <summary>Company</summary>
+      <ul><li><a href="#">Careers</a></li><li><a href="#">About</a></li><li><a href="#">Open Source</a></li><li><a href="#">Events</a></li><li><a href="#">Kilo League</a></li><li><a href="#">Hackathons</a></li><li><a href="#">Partner Program</a></li><li><a href="#">Responsible Disclosure</a></li></ul>
+    </details>
+    <details class="footer-col">
+      <summary>Compare Kilo Code</summary>
+      <ul><li><a href="#">vs Roo Code</a></li><li><a href="#">vs Cursor</a></li><li><a href="#">vs Windsurf</a></li><li><a href="#">vs GitHub Copilot</a></li><li><a href="#">vs Tabnine</a></li><li><a href="#">vs Replit</a></li><li><a href="#">vs Lovable</a></li><li><a href="#">vs CodeRabbit</a></li><li><a href="#">vs Augment Code</a></li></ul>
+    </details>
+    <details class="footer-col">
+      <summary>Compare KiloClaw</summary>
+      <ul><li><a href="#">vs xCloud</a></li><li><a href="#">vs MyClaw</a></li><li><a href="#">vs Hostinger</a></li><li><a href="#">vs Self-Hosted</a></li></ul>
+    </details>
+    <details class="footer-col">
+      <summary>Models</summary>
+      <ul><li><a href="#">Leaderboard</a></li><li><a href="#">Open Source Models</a></li><li><a href="#">Launch Partners</a></li></ul>
+    </details>
+    <details class="footer-col">
+      <summary>Legal &amp; Support</summary>
+      <ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Compliance &amp; Security</a></li><li><a href="#">Get Support</a></li><li><a href="#">Status</a></li><li><a href="#">Report Abuse</a></li></ul>
+    </details>
+
+    <p class="copyright">© 2026 Kilo Code, Inc. All rights reserved.<br>Made with ❤️ in Amsterdam</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
